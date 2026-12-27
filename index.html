@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#140b24" />
+    <title>Owambe: deliver the jollof, dodge the aunties</title>
+    <meta name="description" content="A 3D party game in your browser. Carry a wobbly plate of jollof through a Nigerian owambe. Dodge the aunties. Don't spill." />
+    <meta property="og:title" content="Owambe 🍛🎉" />
+    <meta property="og:description" content="Deliver the jollof. Dodge the aunties. Don't spill. Play free in your browser." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Owambe 🍛🎉" />
+    <meta name="twitter:description" content="Deliver the jollof. Dodge the aunties. Don't spill." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🍛</text></svg>" />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <!-- In-game HUD -->
+    <div id="hud" class="hidden">
+      <div class="pill left">
+        <div class="label">Score</div>
+        <div id="score" class="big">0</div>
+        <div id="streak" class="sub"></div>
+      </div>
+      <div class="pill center"><div id="time" class="big">1:30</div></div>
+      <div class="pill right">
+        <div class="row"><span>🍛</span><b id="plates">0</b></div>
+        <div class="row"><span>💸</span><b id="wad">₦20,000</b></div>
+      </div>
+      <div id="meter" class="off">
+        <div class="meterLabel">Balance</div>
+        <div class="meterTrack"><div id="meterFill"></div></div>
+      </div>
+    </div>
+    <div id="toast"></div>
+    <button id="muteBtn" class="iconBtn" aria-label="Toggle sound">🔊</button>
+
+    <!-- Touch controls -->
+    <div id="joyzone"></div>
+    <div id="joy"><div id="knob"></div></div>
+    <button id="sprayBtn" aria-label="Spray money">💸<span>SPRAY</span></button>
+
+    <!-- Title screen -->
+    <div id="menu" class="screen">
+      <div class="card">
+        <div class="kicker">A party game</div>
+        <h1>OWAMBE</h1>
+        <p class="tag">Deliver the jollof. Dodge the aunties. <b>Don't spill.</b></p>
+        <ul class="how">
+          <li><span>🍛</span>Grab a plate at the buffet and carry it to the glowing table</li>
+          <li><span>🫨</span>Move gently. Sharp turns and bumps make the plate wobble</li>
+          <li><span>🍢</span>Stack snacks for bonus points, but the plate gets wobblier</li>
+          <li><span>👵🏾</span>Aunties in big gele will hold you for a chat. Run!</li>
+          <li><span>💸</span>Spray money on the dance floor for extra points</li>
+        </ul>
+        <div class="keys kb"><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> move · <kbd>Shift</kbd> tiptoe · <kbd>Space</kbd> spray</div>
+        <div class="keys touchOnly">Drag anywhere on the left to move · tap 💸 to spray</div>
+        <button id="playBtn" class="cta">Enter the party</button>
+        <div id="menuBest" class="best"></div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div id="over" class="screen hidden">
+      <div class="card">
+        <div class="kicker">The party is over</div>
+        <div id="overScore" class="score">0</div>
+        <div id="overRank" class="rank"></div>
+        <div id="overBest" class="best"></div>
+        <ul id="overStats" class="stats"></ul>
+        <div class="buttons">
+          <button id="shareBtn" class="cta share">Share on 𝕏</button>
+          <button id="againBtn" class="cta ghost">Play again</button>
+        </div>
+      </div>
+    </div>
+
+    <a class="credit" href="https://github.com/OgDaiz/owambe" target="_blank" rel="noopener">Open source on GitHub</a>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
